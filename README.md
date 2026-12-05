@@ -1,6 +1,6 @@
 # 超级文件 · Ultra File
 
-[网页版 · Web app](https://watertube-bilibili.github.io/wxfilehelper-desktop/) · [中文](#中文) · [English](#english) · [Windows 下载](https://github.com/Watertube-bilibili/wxfilehelper-desktop/releases) · [macOS 仓库](https://github.com/Watertube-bilibili/wxfilehelper-macos) · [免责声明 / Disclaimer](DISCLAIMER.md)
+[网页版 · Web app](https://watertube-bilibili.github.io/ultra-file/) · [中文](#中文) · [English](#english) · [Windows 下载](https://github.com/Watertube-bilibili/ultra-file/releases) · [macOS 仓库](https://github.com/Watertube-bilibili/wxfilehelper-macos) · [免责声明 / Disclaimer](DISCLAIMER.md)
 
 ![超级文件 Windows 原生窗口（示例会话） · Native Windows window with sample files](conversation-windows.png)
 
@@ -22,7 +22,7 @@ Windows 使用会话时间线。左栏可查看会话记录、会话中的文件
 
 ### 远程直传与网页版
 
-在「超级文件直传」选择「远程 UDP」，或打开[网页版](https://watertube-bilibili.github.io/wxfilehelper-desktop/)。接收方生成 12 位配对码，发送方输入配对码并选文件。接收方确认后才开始传输。两个浏览器、两台 Windows 电脑或 Windows 与浏览器均可配对。现有安卓客户端仍可使用「同一 Wi-Fi」扫码直传。
+在「超级文件直传」选择「远程 UDP」，或打开[网页版](https://watertube-bilibili.github.io/ultra-file/)。接收方生成 12 位配对码，发送方输入配对码并选文件。接收方确认后才开始传输。两个浏览器、两台 Windows 电脑或 Windows 与浏览器均可配对。现有安卓客户端仍可使用「同一 Wi-Fi」扫码直传。
 
 网页由 GitHub Pages 托管。免费 PeerJS 信令服务交换连接信息，Cloudflare STUN 用于发现可用的 UDP 地址。文件经 DTLS 加密，按 16 KiB 分块，通过有序可靠的 WebRTC 数据通道直达对方。两端对整份文件计算 SHA-256。网络封锁 UDP 或 NAT 无法穿透时会提示连接失败。单文件上限 8 GiB；不支持直接写入磁盘的浏览器最多接收 128 MiB。关闭页面会结束当前连接。
 
@@ -56,7 +56,7 @@ cd ..
 .\native\packaging\windows\build.ps1 -Verify
 ```
 
-生成的 EXE 位于 `native/dist/windows/`。若工具位于自定义目录，可传入 `-Go` 或 `-Iscc`。macOS 独立发布，两种架构的构建步骤在 [macOS 仓库](https://github.com/Watertube-bilibili/wxfilehelper-macos)。旧 0.2 的 Python/Qt 源码见 [历史标签](https://github.com/Watertube-bilibili/wxfilehelper-desktop/tree/v0.2.0-beta.3)。
+生成的 EXE 位于 `native/dist/windows/`。若工具位于自定义目录，可传入 `-Go` 或 `-Iscc`。macOS 独立发布，两种架构的构建步骤在 [macOS 仓库](https://github.com/Watertube-bilibili/wxfilehelper-macos)。旧 0.2 的 Python/Qt 源码见 [历史标签](https://github.com/Watertube-bilibili/ultra-file/tree/v0.2.0-beta.3)。
 
 构建含可选 LocalSend 离线包的发行版本时，将 `-LocalSendArchive` 指向官方 1.19.0 Windows x64 ZIP。脚本会先核对 ZIP 的 SHA-256。
 
@@ -88,7 +88,7 @@ Two lanes carry alternating 4 MiB chunks, retry failures up to twice, and verify
 
 ### Remote and browser transfers
 
-Choose **Remote UDP** in Ultra File LAN or open the [web app](https://watertube-bilibili.github.io/wxfilehelper-desktop/). The receiver creates a 12-character code. The sender enters it and selects a file. Transfer starts after acceptance. Two browsers, two Windows PCs, or one of each can pair. The existing Android companion pairs using **Same Wi-Fi**.
+Choose **Remote UDP** in Ultra File LAN or open the [web app](https://watertube-bilibili.github.io/ultra-file/). The receiver creates a 12-character code. The sender enters it and selects a file. Transfer starts after acceptance. Two browsers, two Windows PCs, or one of each can pair. The existing Android companion pairs using **Same Wi-Fi**.
 
 GitHub Pages hosts the web UI. Free PeerJS signaling exchanges connection information and Cloudflare STUN discovers UDP addresses. Endpoints send ordered, reliable 16 KiB chunks over a DTLS-encrypted WebRTC data channel and verify the complete SHA-256. Blocked UDP or incompatible NAT can prevent a direct connection. The maximum file size is 8 GiB. Browsers without direct disk saving can receive up to 128 MiB. Closing the page ends the connection.
 
@@ -115,7 +115,7 @@ WeChat refreshes expired QR codes in the same tab. After scanning, complete appr
 
 To publish the optional LocalSend offline companion, pass its official 1.19.0 Windows x64 ZIP to `-LocalSendArchive`. The script checks the archive's SHA-256.
 
-Use x64 Go 1.26 and Inno Setup 6. Run `go test ./internal/...` from `native/`, then run `native/packaging/windows/build.ps1 -Verify` from the repository root. The first build downloads a pinned Go resource compiler. Outputs are under `native/dist/windows/`. This repository distributes the Windows application. The [separate macOS repository](https://github.com/Watertube-bilibili/wxfilehelper-macos) ships both Mac architectures. The earlier Python/Qt implementation is available at its [0.2 tag](https://github.com/Watertube-bilibili/wxfilehelper-desktop/tree/v0.2.0-beta.3).
+Use x64 Go 1.26 and Inno Setup 6. Run `go test ./internal/...` from `native/`, then run `native/packaging/windows/build.ps1 -Verify` from the repository root. The first build downloads a pinned Go resource compiler. Outputs are under `native/dist/windows/`. This repository distributes the Windows application. The [separate macOS repository](https://github.com/Watertube-bilibili/wxfilehelper-macos) ships both Mac architectures. The earlier Python/Qt implementation is available at its [0.2 tag](https://github.com/Watertube-bilibili/ultra-file/tree/v0.2.0-beta.3).
 
 ### Privacy and licensing
 
